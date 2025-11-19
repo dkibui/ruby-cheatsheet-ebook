@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf"
+         version="3.0"
+         unique-identifier="bookid">
+
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:title>Ruby Cheatsheet</dc:title>
+    <dc:language>en</dc:language>
+    <dc:creator>David Kibui</dc:creator>
+    <dc:identifier id="bookid">ruby-arrays-001</dc:identifier>
+    <meta name="cover" content="cover-image"/>
+  </metadata>
+
+  <manifest>
+    <item id="chap1" href="chapter1.xhtml" media-type="application/xhtml+xml"/>
+    <item id="css" href="style.css" media-type="text/css"/>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="cover-image" href="images/cover.jpg" media-type="image/jpeg" />
+  </manifest>
+
+  <spine>
+    <itemref idref="chap1"/>
+  </spine>
+</package>

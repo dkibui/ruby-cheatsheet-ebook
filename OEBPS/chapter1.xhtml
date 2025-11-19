@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <title>Array Cheatsheet</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<h2>Array Cheatsheet</h2>
+<p>Each of the following array operations assumes this as the initial array:</p>
+
+<code>
+  <span class="constant">arr</span> <span class="operator">=</span> <span class="punctuation">[</span><span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span><span class="punctuation">]</span>
+</code>
+
+<h3>Accessing Elements</h3>
+
+<code>
+  <span class="constant">arr</span><span class="punctuation">[</span><span class="number">0</span><span class="punctuation">]</span> <span class="comment"># =&gt; 1</span>
+</code>
+
+<code>
+  <span class="constant">arr</span><span class="punctuation">[</span><span class="operator">-</span><span class="number">1</span><span class="punctuation">]</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<code>
+  <span class="constant">arr</span><span class="punctuation">[</span><span class="number">1</span>..<span class="number">3</span><span class="punctuation">]</span> <span class="comment"># =&gt; [2, 3, 4]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">first</span> <span class="comment"># =&gt; 1</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">last</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">at</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">)</span> <span class="comment"># =&gt; 3</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">fetch</span><span class="punctuation">(</span><span class="number">10</span>, <span class="string">'n/a'</span><span class="punctuation">)</span> <span class="comment"># =&gt; "n/a"</span>
+</code>
+
+<h3>Slicing</h3>
+<p>These methods returns a new array containing the sliced elements.</p>
+<code>
+  <span class="constant">arr</span><span class="punctuation">[</span><span class="number">1</span>, <span class="number">3</span><span class="punctuation">]</span> <span class="comment"># =&gt; [2, 3, 4]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">slice</span><span class="punctuation">(</span><span class="number">1</span>, <span class="number">3</span><span class="punctuation">)</span> <span class="comment"># =&gt; [2, 3, 4]</span>
+</code>
+
+<h3>Adding Elements</h3>
+<p>Each of these methods changes the array in place and returns the array with those changes.</p>
+
+<code>
+  <span class="constant">arr</span> <span class="operator">&lt;&lt;</span> <span class="number">6</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5, 6]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">push</span><span class="punctuation">(</span><span class="number">7</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5, 7]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">unshift</span><span class="punctuation">(</span><span class="number">0</span><span class="punctuation">)</span> <span class="comment"># =&gt; [0, 1, 2, 3, 4, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">insert</span><span class="punctuation">(</span><span class="number">2</span>, <span class="number">99</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 2, 99, 3, 4, 5]</span>
+</code>
+
+<h3>Removing Elements</h3>
+<code>
+  <span class="comment d-block"># uniq method removes duplicate values</span>
+  <span class="comment d-block"># arr = [1, 1, 2, 2, 3, 4, 5]</span>
+  <span class="constant">arr</span>.<span class="method">uniq</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5]</span>
+</code>
+
+<code>
+  <span class="comment d-block"># arr = [1, 2, 3, 4, 5, nil, nil]</span>
+  <span class="comment d-block"># compact method removes all nil values</span>
+  <span class="constant">arr</span>.<span class="method">compact</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5]</span>
+</code>
+
+<code>
+  <span class="comment d-block"># removes and returns the last element</span>
+  <span class="constant">arr</span>.<span class="method">pop</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<code>
+  <span class="comment d-block"># removes and returns the first element</span>
+  <span class="constant">arr</span>.<span class="method">shift</span> <span class="comment"># =&gt; 1</span>
+</code>
+
+<code>
+  <span class="comment d-block"># removes (all instances of) and returns the specified value(3), if present otherwise returns nil</span>
+  <span class="constant">arr</span>.<span class="method">delete</span><span class="punctuation">(</span><span class="number">3</span><span class="punctuation">)</span> <span class="comment"># =&gt; 3</span>
+</code>
+
+<code>
+  <span class="comment d-block"># removes all values that meet the specified criteria, returns an array containing the values did not meet the criteria</span>
+  <span class="constant">arr</span>.<span class="method">delete_if(&amp;:even?)</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 3, 5]</span>
+</code>
+
+<code>
+  <span class="comment d-block"># removes and returns the value at the specified index</span>
+  <span class="constant">arr</span>.<span class="method">delete_at</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">)</span> <span class="comment"># =&gt; 3</span>
+</code>
+
+<h3>Transformation</h3>
+
+<code>
+  <span class="comment d-block"># map and collect are aliases.</span>
+  <span class="constant">arr</span>.<span class="method">map</span> <span class="punctuation">{</span> <span class="operator">|</span>n<span class="operator">|</span> n <span class="operator">*</span> <span class="number">2</span> <span class="punctuation">}</span> <span class="comment"># =&gt; [2, 4, 6, 8, 10]</span>
+</code>
+
+<code>
+  <span class="comment d-block"># Same as the map method.</span>
+  <span class="constant">arr</span>.<span class="method">collect</span><span class="punctuation">(</span><span class="symbol">&amp;:even?</span><span class="punctuation">)</span> <span class="comment"># =&gt; [false, true, false, true, false]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">collect</span> <span class="punctuation">{</span> <span class="operator">|</span>n<span class="operator">|</span> n <span class="operator">+</span> <span class="number">1</span> <span class="punctuation">}</span> <span class="comment"># =&gt; [2, 3, 4, 5, 6]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">reverse</span> <span class="comment"># =&gt; [5, 4, 3, 2, 1]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">sort</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">rotate</span> <span class="comment"># =&gt; [2, 3, 4, 5, 1]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">shuffle</span> <span class="comment"># =&gt; randomized order</span>
+</code>
+
+<h3>Searching</h3>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">include?</span><span class="punctuation">(</span><span class="number">3</span><span class="punctuation">)</span> <span class="comment"># =&gt; true</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">index</span><span class="punctuation">(</span><span class="number">4</span><span class="punctuation">)</span> <span class="comment"># =&gt; 3</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">rindex</span><span class="punctuation">(</span><span class="number">4</span><span class="punctuation">)</span> <span class="comment"># =&gt; 3</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">find</span> <span class="punctuation">{</span> <span class="operator">|</span>x<span class="operator">|</span> x <span class="operator">&gt;</span> <span class="number">3</span> <span class="punctuation">}</span> <span class="comment"># =&gt; 4</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">select</span> <span class="punctuation">{</span> <span class="operator">|</span>x<span class="operator">|</span> x.<span class="method">odd?</span> <span class="punctuation">}</span> <span class="comment"># =&gt; [1, 3, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">reject</span><span class="punctuation">(</span><span class="symbol">&amp;:even?</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 3, 5]</span>
+</code>
+
+<h3>Filtering / Grouping</h3>
+<code>
+  <span class="constant">arr</span>.<span class="method">select</span><span class="punctuation">(</span><span class="symbol">&amp;:odd?</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 3, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">reject</span><span class="punctuation">(</span><span class="symbol">&amp;:even?</span><span class="punctuation">)</span> <span class="comment"># =&gt; [1, 3, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">group_by</span> <span class="punctuation">{</span> <span class="operator">|</span>n<span class="operator">|</span> n <span class="operator">%</span> <span class="number">2</span> <span class="punctuation">}</span> <span class="comment"># =&gt; {1=&gt;[1, 3, 5], 0=&gt;[2, 4]}</span>
+</code>
+
+<h3>Iteration</h3>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">each</span> <span class="punctuation">{</span> <span class="operator">|</span>n<span class="operator">|</span> <span class="method">puts</span> n <span class="punctuation">}</span> <span class="comment"># =&gt; 12345</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">each_with_index</span> <span class="punctuation">{</span> <span class="operator">|</span>val<span class="punctuation">,</span> i<span class="operator">|</span> <span class="method">puts</span> <span class="string">"<span class="interpolation">#{i}</span>: <span class="interpolation">#{val}</span>"</span> <span class="punctuation">}</span> <span class="comment"># =&gt; 0:1 1:2 2:3 3:4 4:5</span>
+</code>
+
+<h3>Predicate</h3>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">empty?</span> <span class="comment"># =&gt; false</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">any?</span><span class="punctuation">(</span><span class="symbol">&amp;:even?</span><span class="punctuation">)</span> <span class="comment"># =&gt; true</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">all?</span> <span class="punctuation">{</span> <span class="operator">|</span>n<span class="operator">|</span> n <span class="operator">&gt;</span> <span class="number">0</span> <span class="punctuation">}</span> <span class="comment"># =&gt; true</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">none?</span><span class="punctuation">(</span><span class="symbol">&amp;:negative?</span><span class="punctuation">)</span> <span class="comment"># =&gt; true</span>
+</code>
+
+<h3>Utility</h3>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">count</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">sum</span> <span class="comment"># =&gt; 15</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">size</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">length</span> <span class="comment"># =&gt; 5</span>
+</code>
+
+<h3>Combining Arrays</h3>
+<code>
+  <span class="constant">arr</span> <span class="operator">+</span> <span class="punctuation">[</span><span class="number">6</span>, <span class="number">7</span><span class="punctuation">]</span>
+  <span class="comment"># =&gt; [1, 2, 3, 4, 5, 6, 7]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">concat</span><span class="punctuation">(</span><span class="punctuation">[</span><span class="number">6</span>, <span class="number">7</span><span class="punctuation">]</span><span class="punctuation">)</span>
+  <span class="comment"># modifies arr</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">zip</span><span class="punctuation">(</span><span class="punctuation">[</span><span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span><span class="punctuation">]</span><span class="punctuation">)</span>
+  <span class="comment"># =&gt; [[1, 10], [2, 20], [3, 30]]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">product</span><span class="punctuation">(</span><span class="punctuation">[</span><span class="symbol">:a</span>, <span class="symbol">:b</span><span class="punctuation">]</span><span class="punctuation">)</span>
+  <span class="comment"># =&gt; Cartesian product</span>
+</code>
+
+<h3>Other Methods</h3>
+
+<code>
+  <span class="comment d-block"># arr = [1, 2, [3, 4], 5]</span>
+  <span class="comment d-block"># Un-nests array elements.</span>
+  <span class="constant">arr</span>.<span class="method">flatten</span> <span class="comment"># =&gt; [1, 2, 3, 4, 5]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">compact</span> <span class="comment"># Removes nils</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">uniq</span> <span class="comment"># Removes duplicates</span>
+</code>
+
+<code>
+  <span class="comment d-block"># arr = [1, 1, 1, 2, 3, 4, 5, 5]</span>
+  <span class="comment d-block"># Returns frequency of occurrences for each element.</span>
+  <span class="constant">arr</span>.<span class="method">tally</span> <span class="comment"># =&gt; {1=&gt;3, 2=&gt;1, 3=&gt;1, 4=&gt;1, 5=&gt;2}</span>
+</code>
+
+<code>
+  <span class="comment d-block"> # Moves each element one position forward.</span>
+  <span class="constant">arr</span>.<span class="method">rotate </span> <span class="comment"> # =&gt; [2, 3, 4, 5, 1]</span>
+</code>
+
+<code>
+  <span class="comment d-block"> # Moves each element 2 positions forward</span>
+  <span class="constant">arr</span>.<span class="method">rotate</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">)</span> <span class="comment"> =&gt; [3, 4, 5, 1, 2]</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">cycle</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">).</span><span class="method">to_a</span> <span class="comment"> =&gt; [1, 2, 3, 4, 5, 1, 2, 3, 4, 5] # Repeats array twice</span>
+</code>
+
+<code>
+  <span class="constant">arr</span>.<span class="method">combination</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">).</span><span class="method">to_a</span>
+  <span class="comment"># =&gt; [[1, 2], [1, 3], [1, 4], [1, 5], [2, 3], [2, 4], [2, 5], [3, 4], [3, 5], [4, 5]]</span>
+</code>
+
+<h3>Gotchas &amp; Explanations</h3>
+
+<code class="inline"><span class="symbol">arr.map(&amp;:even?)</span></code>
+is shorthand for
+<code class="inline">arr.map { |x| x.even? }</code>
+The <code class="inline">&amp;:</code> turns a symbol into a block.
+
+<p>
+  <code class="inline">fetch(index, fallback)</code>
+  is safer than <code class="inline">arr[index]</code> because it handles out-of-bounds cleanly.
+</p>
+
+<p>
+  <code class="inline">slice</code> vs <code class="inline">[]</code>: both extract sections of an array, but
+  <code class="inline">slice</code> can be clearer when providing length arguments.
+</p>
+
+<p>
+  <code class="inline">zip</code> pairs elements by index — useful for combining arrays.
+</p>
+
+<p>
+  <code class="inline">product</code> builds a full Cartesian product — powerful for combinatorics.
+</p>
+
+</body>
+</html>
